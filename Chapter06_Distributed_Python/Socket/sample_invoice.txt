@@ -1,0 +1,20 @@
+============================================================
+              PAK-EXPRESS LOGISTICS — TAX INVOICE
+============================================================
+Invoice No   : INV-2026-0042
+Issue Date   : 2026-12-26
+Customer     : Mir Hamza Azad
+Destination  : Islamabad, Pakistan
+------------------------------------------------------------
+Item Description                 Qty     Unit Price    Total
+------------------------------------------------------------
+Express Air Cargo (Karachi->ISB)   2      Rs. 4,500  Rs. 9,000
+Fragile Packaging & Insurance      1      Rs. 1,500  Rs. 1,500
+------------------------------------------------------------
+Subtotal                                            Rs. 10,500
+Sales Tax (17% GST)                                 Rs.  1,785
+------------------------------------------------------------
+GRAND TOTAL PAYABLE                                 Rs. 12,285
+============================================================
+Status: PAID | Verified by Central Billing Document Server
+============================================================

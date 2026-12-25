@@ -1,0 +1,12 @@
+services:
+  parcel-api:
+    build: .
+    image: pakexpress-parcel-api:latest
+    container_name: pakexpress-parcel-api
+    ports:
+      - "5000:5000"
+    environment:
+      APP_ENV: production
+      SERVICE_REGION: pk-central-1
+      PORT: 5000
+    restart: unless-stopped
