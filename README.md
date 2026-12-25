@@ -1,6 +1,6 @@
 # Parallel and Distributed Computing (PADC) — Tasks Repository
 
-Real-world Python implementations of Chapters **3, 4, 6, and 7** from ***Python Parallel Programming Cookbook — Second Edition*** (Giancarlo Zaccone, Packt Publishing), organized into dedicated chapter folders following the same real-world scenario approach used in [Threads-PADC (Chapter 2)](https://github.com/MirHamzaAzad/Threads-PADC).
+Real-world Python implementations of Chapters **2, 3, 4, 6, and 7** from ***Python Parallel Programming Cookbook — Second Edition*** (Giancarlo Zaccone, Packt Publishing), organized into dedicated chapter folders.
 
 > **Book Reference:** [PacktPublishing/Python-Parallel-Programming-Cookbook-Second-Edition](https://github.com/PacktPublishing/Python-Parallel-Programming-Cookbook-Second-Edition)
 
@@ -10,6 +10,7 @@ Real-world Python implementations of Chapters **3, 4, 6, and 7** from ***Python 
 
 | Folder | Book Chapter | Core Paradigm / Technologies | Real-World Scenarios Implemented |
 | :--- | :--- | :--- | :--- |
+| [`Chapter02_Thread_Based_Parallelism/`](./Chapter02_Thread_Based_Parallelism/) | **Chapter 2:** Thread-Based Parallelism | `threading` (`Thread`, `Lock`) | Joint business bank account withdrawal (coarse-grained lock vs. race condition) & sequential receipt generator with parallel transaction processing (fine-grained lock vs. race condition) — imported unchanged from [Threads-PADC](https://github.com/MirHamzaAzad/Threads-PADC) |
 | [`Chapter03_Process_Based_Parallelism/`](./Chapter03_Process_Based_Parallelism/) | **Chapter 3:** Process-Based Parallelism | `multiprocessing` (`Process`, `Queue`, `Pipe`, `Barrier`, `Lock`, `Pool`) | E-commerce order spawning, named bank jobs, daemon telemetry vs non-daemon audit backup, SLA report timeout termination, branch sales subclasses, restaurant order queue, billing ETL pipe pipeline, PSX stock exchange opening barrier, corporate payroll pool |
 | [`Chapter04_Message_Passing_MPI/`](./Chapter04_Message_Passing_MPI/) | **Chapter 4:** Message Passing | `mpi4py`, `numpy` (`send`/`recv`, `sendrecv`, `bcast`, `scatter`, `gather`, `Alltoall`, `Reduce`, `Create_cart`) | Compute cluster node discovery, warehouse point-to-point dispatch, inter-bank clearing deadlock avoidance, central bank FX rate broadcast, regional sales audit scatter, daily branch report gather, inter-bank clearing matrix (`Alltoall`), national hourly revenue reduction, 2D weather sensor grid topology |
 | [`Chapter06_Distributed_Python/`](./Chapter06_Distributed_Python/) | **Chapter 6:** Distributed Python | TCP `socket`, `Pyro4` RMI & Chain Topology, `Celery` Distributed Task Queue | Live treasury FX rate TCP server/client, billing invoice TCP file transfer server/client, Pyro4 remote parcel tracker, 3-city Pyro4 supply-chain approval ring (`Karachi -> Lahore -> Islamabad`), Celery async order billing/label/email worker queue |
@@ -23,6 +24,13 @@ Real-world Python implementations of Chapters **3, 4, 6, and 7** from ***Python 
 PADC-TASKS/
 ├── .gitignore
 ├── README.md
+├── Chapter02_Thread_Based_Parallelism/
+│   ├── .gitignore
+│   ├── README.md
+│   ├── thread_no_lock.py
+│   ├── thread_with_lock.py
+│   ├── thread_2_no_lock.py
+│   └── thread_2_with_lock.py
 ├── Chapter03_Process_Based_Parallelism/
 │   ├── README.md
 │   ├── order_worker.py
@@ -90,25 +98,31 @@ PADC-TASKS/
 
 Each chapter folder includes its own dedicated `README.md` with setup instructions, book recipe mapping, exact commands, and sample execution outputs:
 
-1. **Chapter 3 (No external packages — Python 3 standard library):**
+1. **Chapter 2 (No external packages — Python 3 standard library):**
+   ```bash
+   cd Chapter02_Thread_Based_Parallelism
+   python thread_no_lock.py
+   python thread_with_lock.py
+   ```
+2. **Chapter 3 (No external packages — Python 3 standard library):**
    ```bash
    cd Chapter03_Process_Based_Parallelism
    python 01_spawning_processes_orders.py
    ```
-2. **Chapter 4 (Requires MPI runtime such as MS-MPI / OpenMPI + `mpi4py` & `numpy`):**
+3. **Chapter 4 (Requires MPI runtime such as MS-MPI / OpenMPI + `mpi4py` & `numpy`):**
    ```bash
    cd Chapter04_Message_Passing_MPI
    pip install -r requirements.txt
    mpiexec -n 4 python 04_broadcast_exchange_rates.py
    ```
-3. **Chapter 6 (Sockets use standard library; Pyro4 & Celery install via `requirements.txt`):**
+4. **Chapter 6 (Sockets use standard library; Pyro4 & Celery install via `requirements.txt`):**
    ```bash
    cd Chapter06_Distributed_Python/Socket
    python 01_currency_rate_server.py
    # In a second terminal:
    python 01_currency_rate_client.py --currency USD
    ```
-4. **Chapter 7 (Flask API runnable via Docker or directly in Python; Serverless function uses standard library):**
+5. **Chapter 7 (Flask API runnable via Docker or directly in Python; Serverless function uses standard library):**
    ```bash
    cd Chapter07_Cloud_Computing/Dockerized_Parcel_API
    python test_api.py
@@ -118,5 +132,5 @@ Each chapter folder includes its own dedicated `README.md` with setup instructio
 
 ---
 
-## 💡 Related Repository
-- **Chapter 2 (Thread-Based Parallelism & Synchronization):** [MirHamzaAzad/Threads-PADC](https://github.com/MirHamzaAzad/Threads-PADC)
+## 💡 Original Chapter 2 Repository
+- **Chapter 2 (Thread-Based Parallelism & Synchronization):** [MirHamzaAzad/Threads-PADC](https://github.com/MirHamzaAzad/Threads-PADC) (copied verbatim into `Chapter02_Thread_Based_Parallelism/`)
