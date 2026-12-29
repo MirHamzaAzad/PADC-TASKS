@@ -1,0 +1,12 @@
+# Core array dependency
+numpy>=1.24.0
+
+# GPU frameworks (install according to your available GPU & SDK)
+# Numba CUDA requires an NVIDIA GPU + CUDA Toolkit
+numba>=0.59.0
+
+# PyCUDA requires NVIDIA CUDA Toolkit + C/C++ build tools
+# pycuda>=2024.1
+
+# PyOpenCL requires an OpenCL ICD driver (NVIDIA, AMD, Intel, or PoCL)
+# pyopencl>=2024.1
